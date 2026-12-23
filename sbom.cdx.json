@@ -1,0 +1,90 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:b35c0c3c-f373-480f-8383-4565a5d6ec96",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-23T00:00:00Z",
+    "component": {
+      "type": "firmware",
+      "bom-ref": "ESP-ThreadReceiver",
+      "name": "ESP-ThreadReceiver",
+      "description": "Thread collector firmware (ESP32-C6)",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/keep-hueggede/ESP12_Receiver"
+        }
+      ],
+      "properties": [
+        {
+          "name": "note",
+          "value": "The core version is not pinned in this repository; 3.3.11 is the version installed on the development PC."
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "framework",
+      "bom-ref": "pkg:github/espressif/arduino-esp32@3.3.11",
+      "name": "arduino-esp32",
+      "version": "3.3.11",
+      "description": "Arduino core for the ESP32",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:github/espressif/arduino-esp32@3.3.11",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/arduino-esp32"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "pkg:github/espressif/esp-idf@v5.5.5",
+      "name": "esp-idf",
+      "version": "5.5.5",
+      "description": "Prebuilt with the core; contains OpenThread, mbed TLS and FreeRTOS under their own licenses",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/espressif/esp-idf@v5.5.5",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/espressif/esp-idf"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "ESP-ThreadReceiver",
+      "dependsOn": [
+        "pkg:github/espressif/arduino-esp32@3.3.11"
+      ]
+    },
+    {
+      "ref": "pkg:github/espressif/arduino-esp32@3.3.11",
+      "dependsOn": [
+        "pkg:github/espressif/esp-idf@v5.5.5"
+      ]
+    },
+    {
+      "ref": "pkg:github/espressif/esp-idf@v5.5.5",
+      "dependsOn": []
+    }
+  ]
+}
